@@ -10,3 +10,4 @@ uptimekuma/uptime-kuma-data/
 backrest/data/
 backrest/config/
 backrest/cache/
+ntfy/ntfy_data/
