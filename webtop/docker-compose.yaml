@@ -1,0 +1,29 @@
+services:
+  webtop:
+    image: lscr.io/linuxserver/webtop:latest
+    container_name: webtop
+    security_opt:
+      - seccomp:unconfined #optional
+    networks:
+      - frontend
+    env_file:
+      - ./.env
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+      - TITLE=Webtop
+      - PASSWORD=${PASSWORD}
+      - CUSTOM_USER=einzerox
+    volumes:
+      - ./data:/config
+    ports:
+      - 3008:3000
+      - 3009:3001 # https
+    devices:
+      - /dev/dri:/dev/dri #optional
+    shm_size: 1gb
+    restart: unless-stopped
+networks:
+  frontend:
+    external: true

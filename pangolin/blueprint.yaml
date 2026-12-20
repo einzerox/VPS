@@ -1,0 +1,689 @@
+# Pangolin blueprint - declarative source of truth for every public resource.
+#
+# Organization : einzcloud        Domain: einzcloud.com (wildcard, cert resolver: letsencrypt)
+# Generated    : from the live Pangolin database (config/db/db.sqlite)
+#
+# The keys under 'public-resources' and 'sites' are the existing Pangolin
+# identifiers (niceId) of each object, so applying this file UPDATES those
+# objects in place instead of creating duplicates.
+#
+# How to apply:
+#   UI  : Settings > Blueprints, paste this file's contents
+#   CLI : pangolin apply blueprint --file /path/to/blueprint.yaml
+#   API : PUT /org/einzcloud/blueprint  { "blueprint": "<yaml string>" }
+#
+# Notes:
+#  * Targets are matched by their position in the 'targets' list, so keep
+#    the order stable.
+#  * 'internal-port' values are assigned automatically by Pangolin and are
+#    therefore not pinned here.
+#  * Pangolin derives 'apply-rules' from the rule list: a resource with a
+#    non-empty 'rules' list has rule evaluation enabled. Home-Assistant
+#    currently stores rules with evaluation disabled; the rules are kept
+#    below for completeness, which will enable evaluation when applied.
+
+sites:
+  stupid-eastern-hognose-snake:
+    name: skynet
+    docker-socket-enabled: true
+  finished-uraeotyphlus-interruptus:
+    name: VPS
+    docker-socket-enabled: false
+
+public-resources:
+  old-fashioned-long-tailed-pocket-mouse:
+    name: tautulli
+    mode: http
+    full-domain: tautulli.einzcloud.com
+    ssl: true
+    enabled: true
+    auth:
+      sso-enabled: true
+    auth-daemon:
+      mode: site
+      pam: passthrough
+    rules:
+      - action: allow
+        match: path
+        value: /api/*
+        priority: 1
+        enabled: true
+    targets:
+      - site: stupid-eastern-hognose-snake
+        hostname: 192.168.50.2
+        port: 8181
+        method: http
+        enabled: true
+
+  questionable-brahminy-blind-snake:
+    name: homepage
+    mode: http
+    full-domain: home.einzcloud.com
+    ssl: true
+    enabled: true
+    auth:
+      sso-enabled: true
+    auth-daemon:
+      mode: site
+      pam: passthrough
+    targets:
+      - site: stupid-eastern-hognose-snake
+        hostname: 192.168.50.2
+        port: 8081
+        method: http
+        enabled: true
+
+  sleepy-western-rosella:
+    name: Pocket-ID
+    mode: http
+    full-domain: auth.einzcloud.com
+    ssl: true
+    enabled: true
+    auth:
+      sso-enabled: false
+    auth-daemon:
+      mode: site
+      pam: passthrough
+    targets:
+      - site: finished-uraeotyphlus-interruptus
+        hostname: pocket-id
+        port: 1411
+        method: http
+        enabled: true
+
+  scarce-broad-footed-mole:
+    name: Home-Assistant
+    mode: http
+    full-domain: hass.einzcloud.com
+    ssl: true
+    enabled: true
+    auth:
+      sso-enabled: false
+    auth-daemon:
+      mode: site
+      pam: passthrough
+    rules:
+      - action: allow
+        match: path
+        value: /api/*
+        priority: 1
+        enabled: true
+      - action: allow
+        match: path
+        value: /auth/*
+        priority: 2
+        enabled: true
+      - action: allow
+        match: path
+        value: /frontend_latest/*
+        priority: 3
+        enabled: true
+      - action: allow
+        match: path
+        value: /lovelace*
+        priority: 4
+        enabled: true
+      - action: allow
+        match: path
+        value: /static/*
+        priority: 5
+        enabled: true
+      - action: allow
+        match: path
+        value: /hacsfile/*
+        priority: 6
+        enabled: true
+      - action: allow
+        match: path
+        value: /local/*
+        priority: 7
+        enabled: true
+    targets:
+      - site: stupid-eastern-hognose-snake
+        hostname: 192.168.50.2
+        port: 8123
+        method: http
+        enabled: true
+
+  bare-chisel-toothed-kangaroo-rat:
+    name: zipline
+    mode: http
+    full-domain: zip.einzcloud.com
+    ssl: true
+    enabled: true
+    auth:
+      sso-enabled: false
+    auth-daemon:
+      mode: site
+      pam: passthrough
+    targets:
+      - site: stupid-eastern-hognose-snake
+        hostname: 192.168.50.2
+        port: 3008
+        method: http
+        enabled: true
+
+  proud-yellow-faced-pocket-gopher:
+    name: plex
+    mode: http
+    full-domain: plex.einzcloud.com
+    ssl: true
+    enabled: true
+    auth:
+      sso-enabled: false
+    auth-daemon:
+      mode: site
+      pam: passthrough
+    rules:
+      - action: allow
+        match: ip
+        value: 65.30.235.91
+        priority: 1
+        enabled: true
+    targets:
+      - site: stupid-eastern-hognose-snake
+        hostname: 192.168.50.2
+        port: 32400
+        method: http
+        enabled: true
+
+  hard-to-find-florida-box-turtle:
+    name: paperlessngx
+    mode: http
+    full-domain: docs.einzcloud.com
+    ssl: true
+    enabled: true
+    auth:
+      sso-enabled: false
+    auth-daemon:
+      mode: site
+      pam: passthrough
+    targets:
+      - site: stupid-eastern-hognose-snake
+        hostname: 192.168.50.2
+        port: 8001
+        method: http
+        enabled: true
+
+  indelible-giant-golden-mole:
+    name: status
+    mode: http
+    full-domain: status.einzcloud.com
+    ssl: true
+    enabled: true
+    auth:
+      sso-enabled: true
+    auth-daemon:
+      mode: site
+      pam: passthrough
+    targets:
+      - site: finished-uraeotyphlus-interruptus
+        hostname: uptime-kuma
+        port: 3001
+        method: http
+        enabled: true
+
+  exotic-chilean-rock-rat:
+    name: immich
+    mode: http
+    full-domain: gallery.einzcloud.com
+    ssl: true
+    enabled: true
+    auth:
+      sso-enabled: false
+    auth-daemon:
+      mode: site
+      pam: passthrough
+    rules:
+      - action: allow
+        match: path
+        value: /api/*
+        priority: 1
+        enabled: true
+      - action: allow
+        match: path
+        value: /.well-known/immich
+        priority: 2
+        enabled: true
+    targets:
+      - site: stupid-eastern-hognose-snake
+        hostname: 192.168.50.2
+        port: 2283
+        method: http
+        enabled: true
+
+  feisty-meadow-vole:
+    name: ntfy
+    mode: http
+    full-domain: ntfy.einzcloud.com
+    ssl: true
+    enabled: true
+    auth:
+      sso-enabled: false
+    auth-daemon:
+      mode: site
+      pam: passthrough
+    targets:
+      - site: finished-uraeotyphlus-interruptus
+        hostname: ntfy
+        port: 80
+        method: http
+        enabled: true
+
+  bewitched-trinidad-worm-snake:
+    name: clipcascade
+    mode: http
+    full-domain: clip.einzcloud.com
+    ssl: true
+    enabled: false
+    auth:
+      sso-enabled: false
+    auth-daemon:
+      mode: site
+      pam: passthrough
+    targets:
+      - site: finished-uraeotyphlus-interruptus
+        hostname: clipcascade
+        port: 8080
+        method: http
+        enabled: true
+
+  overjoyed-gopher-tortoise:
+    name: notes
+    mode: http
+    full-domain: notes.einzcloud.com
+    ssl: true
+    enabled: true
+    auth:
+      sso-enabled: true
+    auth-daemon:
+      mode: site
+      pam: passthrough
+    targets:
+      - site: stupid-eastern-hognose-snake
+        hostname: 192.168.50.2
+        port: 6806
+        method: http
+        enabled: true
+
+  bleak-texas-lined-snake:
+    name: pods
+    mode: http
+    full-domain: pods.einzcloud.com
+    ssl: true
+    enabled: true
+    auth:
+      sso-enabled: true
+    auth-daemon:
+      mode: site
+      pam: passthrough
+    targets:
+      - site: stupid-eastern-hognose-snake
+        hostname: 192.168.50.2
+        port: 9000
+        method: http
+        enabled: true
+
+  courageous-feltens-myotis:
+    name: Share
+    mode: http
+    full-domain: share.einzcloud.com
+    ssl: true
+    enabled: true
+    auth:
+      sso-enabled: false
+    auth-daemon:
+      mode: site
+      pam: passthrough
+    targets:
+      - site: stupid-eastern-hognose-snake
+        hostname: 192.168.50.2
+        port: 8086
+        method: http
+        enabled: true
+
+  musty-uraeotyphlus-oxyurus:
+    name: snippets
+    mode: http
+    full-domain: snippets.einzcloud.com
+    ssl: true
+    enabled: true
+    auth:
+      sso-enabled: true
+    auth-daemon:
+      mode: site
+      pam: passthrough
+    targets:
+      - site: stupid-eastern-hognose-snake
+        hostname: 192.168.50.2
+        port: 5002
+        method: http
+        enabled: true
+
+  growing-ground-pangolin:
+    name: Dozzle
+    mode: http
+    full-domain: logs.einzcloud.com
+    ssl: true
+    enabled: true
+    auth:
+      sso-enabled: false
+    auth-daemon:
+      mode: site
+      pam: passthrough
+    targets:
+      - site: stupid-eastern-hognose-snake
+        hostname: 192.168.50.2
+        port: 8082
+        method: http
+        enabled: true
+
+  cloudy-western-mouse:
+    name: dockge
+    mode: http
+    full-domain: dockge.einzcloud.com
+    ssl: true
+    enabled: true
+    auth:
+      sso-enabled: true
+    auth-daemon:
+      mode: site
+      pam: passthrough
+    targets:
+      - site: stupid-eastern-hognose-snake
+        hostname: 192.168.50.2
+        port: 5001
+        method: http
+        enabled: true
+
+  devoted-uinta-ground-squirrel:
+    name: termix
+    mode: http
+    full-domain: termix.einzcloud.com
+    ssl: true
+    enabled: true
+    auth:
+      sso-enabled: true
+    auth-daemon:
+      mode: site
+      pam: passthrough
+    targets:
+      - site: stupid-eastern-hognose-snake
+        hostname: 192.168.50.2
+        port: 8183
+        method: http
+        enabled: true
+
+  zigzag-chinese-ferret-badger:
+    name: webtop
+    mode: http
+    full-domain: webtop.einzcloud.com
+    ssl: true
+    enabled: true
+    auth:
+      sso-enabled: true
+    auth-daemon:
+      mode: site
+      pam: passthrough
+    targets:
+      - site: finished-uraeotyphlus-interruptus
+        hostname: 157.173.107.104
+        port: 3008
+        method: http
+        enabled: true
+
+  oily-san-diego-pocket-mouse:
+    name: stats
+    mode: http
+    full-domain: stats.einzcloud.com
+    ssl: true
+    enabled: false
+    auth:
+      sso-enabled: true
+    auth-daemon:
+      mode: site
+      pam: passthrough
+    targets:
+      - site: stupid-eastern-hognose-snake
+        hostname: 192.168.50.2
+        port: 8090
+        method: http
+        enabled: true
+        healthcheck:
+          enabled: true
+          hostname: 192.168.50.2
+          port: 8090
+          path: /
+          scheme: http
+          mode: http
+          interval: 5
+          unhealthy-interval: 30
+          timeout: 5
+          method: GET
+          follow-redirects: true
+          healthy-threshold: 1
+          unhealthy-threshold: 1
+
+  occasional-milne-edwardss-sifaka:
+    name: webtop-local
+    mode: http
+    full-domain: webtop-local.einzcloud.com
+    ssl: true
+    enabled: true
+    auth:
+      sso-enabled: true
+    auth-daemon:
+      mode: site
+      pam: passthrough
+    targets:
+      - site: stupid-eastern-hognose-snake
+        hostname: 192.168.50.2
+        port: 3004
+        method: https
+        enabled: true
+
+  trusty-sandhill-frog:
+    name: zerobyte
+    mode: http
+    full-domain: zerobyte.einzcloud.com
+    ssl: true
+    enabled: false
+    auth:
+      sso-enabled: true
+    auth-daemon:
+      mode: site
+      pam: passthrough
+    targets:
+      - site: stupid-eastern-hognose-snake
+        hostname: 192.168.50.2
+        port: 4096
+        method: http
+        enabled: true
+
+  serious-upper-galilee-mountains-blind-mole-rat:
+    name: sure
+    mode: http
+    full-domain: sure.einzcloud.com
+    ssl: true
+    enabled: true
+    auth:
+      sso-enabled: false
+    auth-daemon:
+      mode: site
+      pam: passthrough
+    rules:
+      - action: allow
+        match: path
+        value: /api/*
+        priority: 1
+        enabled: true
+      - action: allow
+        match: path
+        value: /invitations/*
+        priority: 2
+        enabled: true
+      - action: allow
+        match: path
+        value: /registration/*
+        priority: 3
+        enabled: true
+    targets:
+      - site: stupid-eastern-hognose-snake
+        hostname: 192.168.50.2
+        port: 3010
+        method: http
+        enabled: true
+
+  pesky-southern-hognose-snake:
+    name: vault
+    mode: http
+    full-domain: vault.einzcloud.com
+    ssl: true
+    enabled: true
+    auth:
+      sso-enabled: false
+    auth-daemon:
+      mode: native
+      pam: passthrough
+    rules:
+      - action: allow
+        match: ip
+        value: 65.30.235.91
+        priority: 1
+        enabled: true
+      - action: allow
+        match: path
+        value: /api/*
+        priority: 2
+        enabled: true
+      - action: allow
+        match: path
+        value: /identity/*
+        priority: 3
+        enabled: true
+      - action: allow
+        match: path
+        value: /wl/*
+        priority: 4
+        enabled: true
+      - action: allow
+        match: path
+        value: /notifications/hub
+        priority: 5
+        enabled: true
+      - action: allow
+        match: path
+        value: /icons/*
+        priority: 6
+        enabled: true
+      - action: deny
+        match: path
+        value: /admin/*
+        priority: 7
+        enabled: true
+      - action: pass
+        match: country
+        value: US
+        priority: 8
+        enabled: true
+      - action: deny
+        match: country
+        value: ALL
+        priority: 9
+        enabled: true
+    targets:
+      - site: stupid-eastern-hognose-snake
+        hostname: 192.168.50.2
+        port: 8200
+        method: http
+        enabled: true
+
+  comfortable-bank-vole:
+    name: Wallos
+    mode: http
+    full-domain: wallos.einzcloud.com
+    ssl: true
+    enabled: true
+    auth:
+      sso-enabled: true
+    auth-daemon:
+      mode: native
+      pam: passthrough
+    targets:
+      - site: stupid-eastern-hognose-snake
+        hostname: 192.168.50.2
+        port: 8282
+        method: http
+        enabled: true
+
+  exalted-tiger-salamander:
+    name: dawarich
+    mode: http
+    full-domain: gps.einzcloud.com
+    ssl: true
+    enabled: true
+    auth:
+      sso-enabled: false
+    auth-daemon:
+      mode: native
+      pam: passthrough
+    targets:
+      - site: stupid-eastern-hognose-snake
+        hostname: 192.168.50.2
+        port: 3011
+        method: http
+        enabled: true
+
+  queasy-european-hedgehog:
+    name: adguard
+    mode: http
+    full-domain: adguard.einzcloud.com
+    ssl: true
+    enabled: true
+    auth:
+      sso-enabled: true
+    auth-daemon:
+      mode: site
+      pam: passthrough
+    targets:
+      - site: stupid-eastern-hognose-snake
+        hostname: 192.168.50.2
+        port: 82
+        method: http
+        enabled: true
+
+  exhausted-bengal-fox:
+    name: obsidian
+    mode: http
+    full-domain: obsidian.einzcloud.com
+    ssl: true
+    enabled: true
+    auth:
+      sso-enabled: true
+    auth-daemon:
+      mode: site
+      pam: passthrough
+    targets:
+      - site: stupid-eastern-hognose-snake
+        hostname: 192.168.50.2
+        port: 3020
+        method: http
+        enabled: true
+
+  academic-chinese-ferret-badger:
+    name: sync
+    mode: http
+    full-domain: sync.einzcloud.com
+    ssl: true
+    enabled: true
+    auth:
+      sso-enabled: true
+    auth-daemon:
+      mode: site
+      pam: passthrough
+    targets:
+      - site: stupid-eastern-hognose-snake
+        hostname: syncthing
+        port: 8384
+        method: http
+        enabled: true

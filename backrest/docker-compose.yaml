@@ -1,0 +1,19 @@
+services:
+  backrest:
+    image: garethgeorge/backrest:v1.15.1
+    container_name: backrest
+    restart: unless-stopped
+    environment:
+      - BACKREST_PORT=9898
+      - TZ=America/Chicago
+    volumes:
+      - ./data:/data
+      - ./config:/config
+      - ./cache:/cache
+    ports:
+      - "127.0.0.1:9898:9898"
+    networks:
+      - pangolin
+networks:
+  pangolin:
+    external: true

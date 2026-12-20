@@ -1,0 +1,12 @@
+.env
+*.bak-*
+encryption_key
+# runtime data / state — never commit
+*/data/
+*/config/
+*/cache/
+pangolin/config/
+uptimekuma/uptime-kuma-data/
+backrest/data/
+backrest/config/
+backrest/cache/

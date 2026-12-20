@@ -1,0 +1,25 @@
+services:
+
+ vscode:
+    image: lscr.io/linuxserver/code-server:latest 
+    container_name: vscode
+    networks:
+      - frontend
+    environment:
+      - PASSWORD=${PASSWORD}
+      - CONTAINER_USER=${USER}
+    ports:
+      - "8443:8443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./code-server:/home/coder
+    labels:
+      - "traefik.enable=true"
+      # HTTP Routers
+      - "traefik.http.routers.vscode.entrypoints=websecure"
+      - "traefik.http.routers.vscode.rule=Host(`code.einzcloud.com`)"
+      - "traefik.http.routers.uptime.tls.certresolver=letsencrypt"
+
+networks:
+  frontend:
+    external: true

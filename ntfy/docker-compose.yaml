@@ -1,0 +1,32 @@
+services:
+  ntfy:
+    container_name: ntfy
+    cpu_shares: 90
+    command:
+      - serve
+    deploy:
+      resources:
+        limits:
+          memory: 700M
+    networks:
+      - pangolin
+    environment:
+      - NTFY_ATTACHMENT_CACHE_DIR=/var/lib/ntfy/attachments
+      - NTFY_AUTH_DEFAULT_ACCESS=deny-all
+      - NTFY_AUTH_FILE=/var/lib/ntfy/auth.db
+      - NTFY_BASE_URL=https://ntfy.einzcloud.com
+      - NTFY_CACHE_FILE=/var/lib/ntfy/cache.db
+      - NTFY_ENABLE_LOGIN=true
+      - TZ=America/Chicago
+    image: binwiederhier/ntfy:v2.38.4
+    # ports:
+    #   - "7200:80"
+    restart: unless-stopped
+    volumes:
+      - ./ntfy_data/cache:/var/cache/ntfy
+      - ./ntfy_data/config:/etc/ntfy
+      - ./ntfy_data/:/var/lib/ntfy
+
+networks:
+  pangolin:
+    external: true
